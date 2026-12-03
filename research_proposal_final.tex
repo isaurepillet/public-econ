@@ -10,6 +10,7 @@
 \usepackage{rotating}
 \usepackage{dcolumn}
 \usepackage{amsmath}
+\usepackage{tabularx}
 \usepackage{amssymb}
 \usepackage{mdframed,xcolor}
 \usepackage{graphicx}
@@ -28,11 +29,14 @@
 \usepackage{enumitem}
 \setlist[itemize]{label=--, nosep}
 
+\usepackage{setspace}
+%\setstretch{1.15}
+
 \usepackage[backend=biber, style=authoryear, sorting=nyt]{biblatex}
 \addbibresource{references.bib}
 
 \title{Research Proposal
- \\ Who pays when fathers don't? Default intermediation of child support in France
+ \\ {\Large Who pays when fathers don't? Default intermediation of child support in France}
 }
 \author{Eve Samani, Isaure Pillet, Antony Albergne, Lucie Lang}
 \date{Fall 2026}
@@ -41,7 +45,7 @@
 \fancypagestyle{plain}{
     \fancyhf{}
     \fancyhead[L]{Public Economics -- ENSAE}
-    \fancyhead[C]{\includegraphics[height=0.75cm]{images/logo.png}}
+    \fancyhead[C]{\includegraphics[height=0.8cm]{images/logo_bis.png}}
     \fancyhead[R]{\thedate}
     \fancyfoot[C]{\thepage}
 }
@@ -94,9 +98,11 @@
 blablabla
 \end{notebox}
 
-%%%% MOTIVATION %%%%
 
-%%%% MOTIVATION %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% MOTIVATION %%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Motivation and research question}
 
 The economic costs of motherhood do not end with the dissolution
@@ -151,7 +157,10 @@ and how its benefits are distributed between recipient households
 and the welfare state.
 
 
-%%%% LITERATURE %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% LITERATURE %%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Literature review}
 
 While the literature has extensively documented the economic
@@ -215,11 +224,14 @@ understanding the extent to which child support enforcement
 can mitigate the gendered economic consequences of separation.
 
 
-%%%% INSTITUTIONAL CONTEXT %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% INSTITUTIONAL CONTEXT %%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Institutional context}
 
 France's financial intermediation scheme
-(\textit{Interm\'ediation financi\`ere des pensions alimentaires},
+(\textit{Intermédiation financière des pensions alimentaires},
 IFPA) delegates child support collection and payment to the
 ARIPA, operated by the CAF and MSA. The agency collects
 payments from the liable parent, transfers them to the recipient
@@ -249,18 +261,7 @@ the literature on default effects \parencite{madrian2001power}.
 Importantly, the reform does not directly modify statutory
 child support obligations.
 
-The distributional incidence of the reform crucially depends
-on its interaction with the French welfare system.
-The \textit{Allocation de soutien familial} (ASF) provides
-eligible single parents with partial insurance against unpaid
-or insufficient child support. Moreover, child support enters
-the resource assessment of means-tested benefits, including
-the RSA and the \textit{prime d'activit\'e}. Consequently,
-an additional euro of child support recovered may be partly
-offset by lower public transfers. The extent of this
-crowding out is likely to vary across households, depending
-on their initial benefit entitlements.
-
+The distributional incidence of the reform crucially depends on its interaction with the French welfare system. The \textit{Allocation de soutien familial} (ASF)\footnote{Paid to lone parents who receive no or low child support (\texteuro200.78 per child and month in 2026). The CAF advances it when support is unpaid and recovers it from the debtor.} provides eligible single parents with partial insurance against unpaid or insufficient child support. Child support also enters the resource assessment of means-tested benefits, including the RSA\footnote{\textit{Revenu de solidarit\'e active}: minimum income equal to a guaranteed amount minus household resources, with a temporary increase for lone parents.} and the \textit{prime d'activit\'e}\footnote{In-work benefit for low earners, computed from household resources over the previous three months.}. Consequently, an additional euro of child support recovered may be partly offset by lower public transfers. The extent of this crowding out is likely to vary across households, depending on their initial benefit entitlements.
 This institutional setting allows us to investigate the
 interaction between private redistribution and public
 insurance in mitigating women's post-separation economic
@@ -270,10 +271,16 @@ underlying our empirical strategy. However, the concurrent
 50\% increase in the ASF in November 2022 constitutes
 an important policy change that must be accounted for
 in our identification strategy \parencite{asf2022decree}.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% DATA AND EMPIRICAL STRATEGY %%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Data and empirical strategy}
 
 \subsection{Data}
-
 
 \subsubsection{Data Source and Target Sample}
 To perform our analysis, we rely on the dataset \texttt{ALLSTAT-FR6}, the administrative panel of family allowance recipients in France, provided by the CNAF (\textit{Caisse Nationale des Allocations Familiales}) and accessed through the CASD. Covering the period 2017-2025, it provides monthly administrative information about CNAF recipients and family transactions. Hence, its longitudinal structure allow us to observe socio-economic characteristics of parents whose separation occurred around the reform dates
@@ -390,14 +397,74 @@ To verify those assumptions, we use some robustness check. In particular, we ana
 Finally, due to our data limitations, mutual-consent notarial divorces (treated at the second cutoff) sit inside the formerly married group, diluting $\hat{\beta}$ toward zero and making our estimates conservative.
 
 
-%%%% EXPECTED RESULTS %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% EXPECTED RESULTS %%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Expected results}
 
+\subsection{Payments}
+
+\begin{notebox}[boxframe]
+\noindent\textbf{H1.} Default intermediation increases child support received, mainly where non-payment was strategic rather than driven by fathers' inability to pay: $\beta_S > 0$, where $\beta_S$ denotes the coefficient $\beta$ of equation~\eqref{eq:diff_in_disc} estimated with child support received as the outcome.
+\end{notebox}
+
+The reform leaves the amount owed unchanged and changes who collects it. Payments now go through the ARIPA by default, and the agency starts recovery itself when a payment is missed. Mothers no longer need to apply, which removes a take-up barrier that default rules are known to lower \parencite{madrian2001power}.
+
+Non-payment partly reflects an agency problem: once the household has dissolved, the paying parent cannot monitor how support is spent and has weaker incentives to contribute \parencite{weiss1993transfers,chiappori2007divorce}. Stronger enforcement raises the support effectively received by mothers \parencite{freeman2001dunning}, and systematic collection should reduce \emph{strategic} non-payment by fathers who could pay but choose not to.
+
+Three forces may limit this effect. Mothers who needed intermediation most may already have opted in before the reform. Enforcement cannot create resources: where fathers cannot pay, payments should barely move, and the ASF advanced by the CAF should rise instead. Fathers may also respond, as child support debt can discourage low-income fathers' formal employment \parencite{cancian2013discouraging}.
+
+We expect $\beta_S$ to be positive at all horizons and to grow between 6 and 24 months, as defaults accumulate in the opt-in regime. The effect should be larger where the former partner is likely to be solvent, a dimension we proxy with the mother's pre-separation household income and municipality, since fathers are largely unobserved in our data. A null effect would indicate either that the opt-in regime already reached the mothers in need, or that most defaults stem from inability to pay.
+
+\subsection{Incidence}
+
+\begin{notebox}[boxframe]
+\noindent\textbf{H2.} Part of each recovered euro is taken back through lower benefits, so the income gains from enforcement are smallest for the most vulnerable mothers.
+\end{notebox}
+
+A recovered euro need not reach the mother. Child support counts as a resource for the ASF, the RSA and the \textit{prime d'activit\'e} (Section~3), so part of any increase may be offset by lower benefits. Enforcement then shifts the cost of unpaid support from the welfare state back to the father, with little change in the mother's income. Who gains from the reform depends less on the father than on the mother's position in the benefit system.
+
+Let $t_S$ denote the share of a recovered euro offset by lower benefits. The euro paid by the father splits as
+\begin{equation}
+    \underbrace{1}_{\text{father pays}} = \underbrace{(1 - t_S)}_{\text{mother keeps}} + \underbrace{t_S}_{\text{State saves}}, \qquad t_S = -\frac{\beta_B}{\beta_S},
+    \label{eq:incidence}
+\end{equation}
+where $\beta_S$ and $\beta_B$ are the estimates of equation~\eqref{eq:diff_in_disc} for support received and for total benefits. Both come from the same sample and horizons, so $t_S$ is identified from the reform itself and measures the \emph{distributional incidence} of enforcement: the share of the gain captured by the State rather than by recipient households.
+
+Table~\ref{tab:incidence} summarises how $t_S$ should vary with mothers' situation before separation.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Expected incidence of a recovered euro}
+    \label{tab:incidence}
+    \begin{tabularx}{\textwidth}{@{}p{3.2cm} p{2.4cm} X@{}}
+        \toprule
+        \textbf{Mothers} & $\bm{t_S}$ & \textbf{Expected effect} \\
+        \midrule
+        No benefits & $\approx 0$ & Full gain: without the reform, they bore unpaid support alone. \\
+        ASF recipients & $\approx 1$, then $0$ & Support replaces the ASF up to its amount; mothers gain only beyond it. \\
+        RSA recipients & $\approx 1$ & Little change in income, but steadier resources, as the RSA adjusts with a lag. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Income gains should be largest for mothers off benefits and smallest for RSA recipients. The mothers for whom unpaid support was most costly may gain least from its recovery, because the welfare state was already partly insuring them against default \parencite{cancian2008welfare}.
+
+A high $t_S$ does not make the reform irrelevant for poor mothers. Regular payments through the ARIPA may reduce the \emph{volatility} of their resources even when the level barely changes, since benefits only compensate missed payments with a lag. We examine the month-to-month variability of resources alongside their level.
+
+The implicit tax rate may also evolve over time. RSA entitlements are reviewed quarterly, and the lone-parent increase of the RSA usually ends twelve months after separation, so $t_S$ should rise between 6 and 24 months for initially low-income mothers. We estimate equation~\eqref{eq:diff_in_disc} separately by pre-separation benefit status and decompose $\beta_B$ into its ASF, RSA and \textit{prime d'activit\'e} components.
+
+Equation~\eqref{eq:incidence} is a mechanical decomposition at given earnings. If mothers adjust their labour supply (H3), $t_S$ changes as well, since benefits depend on earnings. We abstract from the income taxation of child support.
+
+
+\textbf{H3: ...}
 \begin{itemize}
-    \item \textbf{H1:} \dots
-    \item \textbf{H2:} \dots
-    \item \textbf{H3:} \dots
+    \item blablabla
 \end{itemize}
+
+
 
 \begin{notebox}[red!60]
 \noindent\textbf{Limitations}
