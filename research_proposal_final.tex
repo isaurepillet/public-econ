@@ -459,17 +459,44 @@ The implicit tax rate may also evolve over time. RSA entitlements are reviewed q
 Equation~\eqref{eq:incidence} is a mechanical decomposition at given earnings. If mothers adjust their labour supply (H3), $t_S$ changes as well, since benefits depend on earnings. We abstract from the income taxation of child support.
 
 
-\textbf{H3: ...}
-\begin{itemize}
-    \item blablabla
-\end{itemize}
+\subsection{Labour supply}
 
+\begin{notebox}[boxframe]
+\noindent\textbf{H3.} Default intermediation has an ambiguous effect on mothers' labour supply. Where mothers keep the recovered support ($t_S < 1$), an income effect should lower labour earnings: $\beta_z < 0$. More regular payments should make employment more continuous: $\beta_E > 0$. Here $\beta_z$ and $\beta_E$ denote the coefficient $\beta$ of equation~\eqref{eq:diff_in_disc} estimated with labour earnings and months in employment as outcomes.
+\end{notebox}
 
+Equation~\eqref{eq:incidence} holds earnings fixed. But child support is unearned income: mothers receive it whether they work or not, so it can change how much they work. A mother's budget constraint is
+\begin{equation}
+    c = (1-\tau)\,z + R + (1-t_S)\,p\,S,
+    \label{eq:budget}
+\end{equation}
+where $z$ is labour earnings, $R$ other unearned income, $S$ the support due and $p$ the share actually paid. The reform raises $p$, and the mother's unearned income rises by $(1-t_S)\,S\,\Delta p$, not by $S\,\Delta p$.
+
+\paragraph{Income effect.} Since child support does not depend on the mother's wage, it creates no substitution effect: in the static model, it can only lower labour supply. With $\eta = (1-\tau)\,\partial z/\partial R \leq 0$, the change in earnings is approximately
+\begin{equation}
+    \Delta z \simeq \frac{\eta}{1-\tau}\,(1-t_S)\,S\,\Delta p .
+\end{equation}
+The size of this effect depends on the incidence found in H2. It should be largest for mothers off benefits, who keep the whole support, and close to zero for RSA recipients, for whom $t_S \approx 1$.
+
+\paragraph{Stabilisation effect.} In the static model, a mother works if $u(c_1) - u(c_0) \geq q$, where $q$ is the fixed cost of working. Extra unearned income raises consumption in both cases. With concave utility, the gain from working falls, so this model predicts lower participation. But the limitation of the static model is that it leaves out the timing of payments. For single mothers, the main fixed cost is childcare, which raises their reservation wage, and their participation responds strongly to financial incentives. Childcare and other fixed costs must be paid every month. When the father skips a payment, a mother with no savings may not be able to pay them, and may have to stop working. Regular payments remove this risk. This channel depends on how regular the support is, not on its amount. It should lead to more continuous employment, and possibly to better jobs.
+
+\paragraph{Tests.} Neither channel is limited to one margin. The income effect can reduce hours, but also delay a return to work. Stabilisation can keep mothers in work, but also let them move to better-paid jobs, which raises earnings. So we read $\beta_z$ and $\beta_E$ together. ALLSTAT does not report hours, so earnings capture both hours and wages. If employment becomes more continuous and earnings fall, both channels are at work. If both fall, the income effect dominates. RSA recipients are a useful benchmark: with $t_S \approx 1$ they have no income effect, and the RSA already insured most of their income, so both channels should be weak. A response in this group would point to another effect of the reform, such as more contact with the CAF, which would be harder to interpret. Finally, the same incentive may not lead to the same response for men and women \parencite{giommoni2025}. We compare mothers with the small group of fathers who receive support.
+
+\section{Conclusion}
+
+Whether default intermediation improves mothers' economic security is less obvious than it seems. It should raise payments where fathers can pay (H1), but part of each recovered euro returns to the State through lower benefits (H2), and the effect on mothers' work can go either way (H3). For the poorest mothers, the reform may change who pays more than how much they receive.
+
+The reform also offers a test of a classic result of tax incidence. In the canonical model, the side of the market on which a tax is collected does not change who bears it. \textcite{kopczuk2016} show that this rule fails when evasion differs across collection points. The IFPA applies the same idea to a private transfer: as noted in H1, the amount owed stays the same and only the collector changes. A father who paid his former partner directly faced no third party. He now pays a public agency that detects defaults within a month and can recover the money from his wage or bank account \parencite{hcfea2025ifpa}. If payments rise, the collection point matters for private transfers too.
+
+Causal evidence on child support enforcement is scarce and comes from other countries \parencite{freeman2001dunning, rossin2018parental}, and the French reform has only been studied with qualitative methods. Our project is a first step : with data from the ARIPA or the Ministry of justice, it could also measure the effect of intermediation itself, not only of exposure to the default.
 
 \begin{notebox}[red!60]
 \noindent\textbf{Limitations}
-
-blablabla
+\begin{itemize}
+    \item \textbf{Coverage:} ALLSTAT only covers CAF recipients. Mothers with no benefits, who should gain most from the reform are under-represented.
+    \item \textbf{Fathers :} Fathers appear only if they receive benefits themselves. We cannot measure their ability to pay or their responses directly.
+    \item \textbf{Measurement:} Child support is reported by mothers for benefit purposes, every quarter. Reported amounts may be delayed or under-reported.
+\end{itemize}
 \end{notebox}
 
 \printbibliography
