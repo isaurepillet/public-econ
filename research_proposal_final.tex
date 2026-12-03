@@ -29,20 +29,21 @@
 
 \usepackage{enumitem}
 \setlist[itemize]{label=--, nosep}
-\usepackage{titlesec}
-
-\titlespacing*{\section}{0pt}{2ex}{1ex}
-\titlespacing*{\subsection}{0pt}{1.5ex}{0.8ex}
 
 \usepackage{setspace}
-<<<<<<< HEAD
-\setstretch{1.03}
-=======
-%\setstretch{1.05}
->>>>>>> 24ac46da8f45a927c67c1a706b6afa4fdf5961a7
+\setstretch{1.025}
+
+% Section titles: one size smaller, single-spaced
+\usepackage{titlesec}
+\titleformat{\section}{\singlespacing\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\singlespacing\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus .3ex minus .2ex}{0.6ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1ex plus .3ex minus .2ex}{0.4ex plus .2ex}
+\titlespacing*{\paragraph}{0pt}{1.2ex plus .3ex minus .2ex}{1em}
 
 \usepackage[backend=biber, style=authoryear, sorting=nyt]{biblatex}
 \addbibresource{references.bib}
+\AtBeginBibliography{\setstretch{1}}
 
 \title{Research Proposal
  \\ {\Large Who pays when fathers don't? Default intermediation of child support in France}
@@ -90,6 +91,7 @@
 
 \usepackage{lipsum}
 \setlength{\parskip}{1.5pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
 \setlength{\parindent}{0pt}
 \raggedbottom
 \begin{document}
