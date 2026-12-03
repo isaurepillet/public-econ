@@ -1,6 +1,6 @@
 {
-  // Delete LaTeX auxiliary files after every successful build
-  "latex-workshop.latex.autoClean.run": "onSucceeded",
+  // Delete LaTeX auxiliary files after every build, even a failed one
+  "latex-workshop.latex.autoClean.run": "onBuilt",
   // *.synctex.gz is deliberately kept: it powers PDF <-> source click navigation
   "latex-workshop.latex.clean.fileTypes": [
     "*.aux",
@@ -15,6 +15,27 @@
     "*.run.xml",
     "*.snm",
     "*.toc",
-    "*.vrb"
-  ]
+    "*.vrb",
+    "*.xdv",
+    "*.lof",
+    "*.lot"
+  ],
+  // Hide leftover build files from the explorer (synctex stays on disk)
+  "files.exclude": {
+    "**/*.synctex.gz": true,
+    "**/*.aux": true,
+    "**/*.bbl": true,
+    "**/*.bcf": true,
+    "**/*.blg": true,
+    "**/*.fdb_latexmk": true,
+    "**/*.fls": true,
+    "**/*.log": true,
+    "**/*.nav": true,
+    "**/*.out": true,
+    "**/*.run.xml": true,
+    "**/*.snm": true,
+    "**/*.toc": true,
+    "**/*.vrb": true,
+    "**/.DS_Store": true
+  }
 }

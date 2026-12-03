@@ -13,3 +13,9 @@
 *.nav
 *.snm
 *.vrb
+*.xdv
+*.lof
+*.lot
+*.bak
+*~
+.DS_Store
