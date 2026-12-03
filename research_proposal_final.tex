@@ -17,7 +17,7 @@
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{titling}
-\usepackage[a4paper, margin=1.7cm]{geometry}
+\usepackage[a4paper, margin=1.6cm]{geometry}
 \usepackage{bm}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
@@ -28,9 +28,13 @@
 
 \usepackage{enumitem}
 \setlist[itemize]{label=--, nosep}
+\usepackage{titlesec}
+
+\titlespacing*{\section}{0pt}{2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.5ex}{0.8ex}
 
 \usepackage{setspace}
-%\setstretch{1.15}
+\setstretch{1.03}
 
 \usepackage[backend=biber, style=authoryear, sorting=nyt]{biblatex}
 \addbibresource{references.bib}
@@ -73,15 +77,16 @@
     linewidth=1.5pt,
     innerleftmargin=8pt,
     innerrightmargin=8pt,
-    innertopmargin=8pt,
-    innerbottommargin=8pt,
-    skipabove=10pt,
-    skipbelow=12pt
+    innertopmargin=6pt,
+innerbottommargin=6pt,
+skipabove=7pt,
+skipbelow=7pt
   ]\small}{\end{mdframed}}
 
 \usepackage{lipsum}
-
-
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
 \begin{document}
 
 \maketitle
@@ -231,7 +236,7 @@ of jointly opting out.
 
 
  The reform interacts with the French welfare system. The \textit{Allocation de soutien familial} (ASF)\footnote{Paid to lone parents who receive no or low child support (\texteuro200.78 per child and month in 2026). The CAF advances it when support is unpaid and recovers it from the debtor.} provides eligible single parents with partial insurance against unpaid or insufficient child support. Child support also enters the resource assessment of means-tested benefits, including the RSA\footnote{\textit{Revenu de solidarit\'e active}: minimum income equal to a guaranteed amount minus household resources, with a temporary increase for lone parents.} and the \textit{prime d'activit\'e}\footnote{In-work benefit for low earners, computed from household resources over the previous three months.}. 
-Between the two cutoffs, the  the ASF was increased by 50\% in November 2022.
+Between the two cutoffs, the ASF was increased by 50\% in November 2022.
 
 
 
