@@ -282,125 +282,43 @@ in our identification strategy \parencite{asf2022decree}.
 
 \subsection{Data}
 
-\subsubsection{Data Source and Target Sample}
-To perform our analysis, we rely on the dataset \texttt{ALLSTAT-FR6}, the administrative panel of family allowance recipients in France, provided by the CNAF (\textit{Caisse Nationale des Allocations Familiales}) and accessed through the CASD. Covering the period 2017-2025, it provides monthly administrative information about CNAF recipients and family transactions. Hence, its longitudinal structure allow us to observe socio-economic characteristics of parents whose separation occurred around the reform dates
+We use the dataset \texttt{ALLSTAT-FR6}\footnote{https://www.casd.eu/en/source/statistical-file-of-caf-recipients-final-data/}, the administrative panel of family allowance recipients in France provided by the CNAF (\textit{Caisse Nationale des Allocations Familiales}) and accessed through the CASD. It provides monthly administrative information about CNAF recipients and family transfers from 2017 to 2025. We restrict our estimation sample to separated parents with at least one dependent child and a positive support obligation due. We then select separations within a $\pm 9$-month bandwidth around each cutoff (March 2022 and January 2023), the widest window avoiding cross-cutoff contamination.
 
+Table~\ref{tab:variables} summarizes the main variables. Outcomes $Y_{i,h}$ are tracked at horizons $h \in \{6,12,24\}$ months after separation, and pre-separation covariates $X_i$ capture individual differences.
 
-To identify the effect of public default intermediation at the two cutoffs (March 2022 and January 2023), we restrict our estimation sample to separated parents with at least one dependent child and a positive support obligation due. Then, to separate the effects of the two-phases introduction of the reform, we select separations occurring within a +/-9 months bandwidth around the thresholds (the maximal time window avoiding cross-cutoff contamination).
-
-\subsubsection{Variable Definitions}
-The main variables extracted from our dataset are summarized in Table \ref{tab:variables}. In particular, the running variable is $(c_i - c^*)$: the exact month of separation recorded in the administrative family status change variable, centered around the relevant policy cutoff. Using their pre-separation marital status (\texttt{SITFAM}), individuals are assigned to two groups: formerly married parents and formerly unmarried parents (comprising cohabiting couple, civil unions, PACS). 
-
-Then, we analyze six \textbf{outcome variables}, $Y_{i,h}$, that track payment compliance, social transfers, and labour activities. To capture both instantaneous liquidity adjustments and medium-term stabilization, we evaluate those outcome at three different post-separation horizons: $h \in \{6,12,24\}$. Moreover, we introduce a vector of covariates, $X_i$, to control for structural heterogeneity between individuals. 
-
-\begin{table}[h!]
+\begin{table}[ht!]
     \centering
     \caption{Summary of Key Variables and Definitions}
     \label{tab:variables}
-    \begin{tabular}{p{3.6cm} p{2.2cm} p{8.7cm}}
+    \begin{tabular}{@{}p{2.6cm} p{1.3cm} p{13.0cm}@{}}
         \toprule
-        \textbf{Role} & \textbf{Notation} & \textbf{Definition and Administrative Source} \\
+        \textbf{Role} & \textbf{Var.} & \textbf{Definition and Administrative Source} \\
         \midrule
         Running variable & $c_i$ & Month of separation (\texttt{NBMSIFAM}), centered at cutoff $c^*$ \\
-        Group indicator & $\text{Treated}_i$ & Pre-separation marital status (\texttt{SITFAM}): formerly married vs.\ formerly unmarried \\
+        Group indicator & $\text{Treated}_i$ & Pre-separation marital status (\texttt{SITFAM}): formerly married vs.\ unmarried (cohabiting, PACS) \\
         Outcomes & $Y_{i,h}$ & Child support received, ASF, RSA, \textit{prime d'activité}, labour earnings, months in employment \\
-        Baseline covariates & $X_i$ & Age, sex, number of children, pre-separation income, municipality \\
+        Covariates & $X_i$ & Age, sex, number of children, pre-separation income, municipality \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-\subsubsection{Data Limitations}
-As mentionned before, assignment to group is determined by the pre-separation marital status. However, the  population affected by the first reform are only formerly married parents that had a \textbf{judicial} divorce. Hence, formerly married parents that had a \textbf{notarial} divorce are not affected by the first reform. Since we cannot differenciate between judicial and notarial divorces in our dataset, we use all formerly married parents as a proxy for the actual targeted population of the first reform. 
-Furthermore, \texttt{ALLSTAT-FR6} does not record neither individual IFPA enrolment status or exact separation date. Therefore, we cannot observe actual take-up of public intermediation nor the exact day a title becomes enforceable. Thus, our estimation method identifies the causal \textbf{Intent-to-Treat} (ITT) effect of exposure to the default rule, which is the policy-relevant parameter since making intermediation the default is the reform itself. 
-
+However, we identify some data limits. Firstly, group assignment uses pre-separation marital status, whereas the first reform targets formerly married parents with a \textbf{judicial} divorce and leaves \textbf{notarial} divorces out until the second reform. The group of formerly married parents is thus a proxy for the first reform's target group. Also, \texttt{ALLSTAT-FR6} reports neither individual IFPA enrolment nor the exact title date, so we do not observe take-up or the exact date a title becomes enforceable. We therefore estimate the causal \textbf{Intent-to-Treat} (ITT) effect of default exposure, which matches the policy since the default is the reform itself.
 
 \subsection{Identification strategy}
 
-\subsubsection{Difference-in-Discontinuities Design}
+To differentiate the effect of the reform from common shocks, seasonality or concurrent reforms, we use a \textit{Difference-in-Discontinuities} setup. At each cutoff, it compares the jump in outcomes for the newly eligible group against the jump for the unaffected group, netting out any shared discontinuity at the threshold.
 
-In a classic Regression Discontinuity Design, the estimator could confound the effect of this reform with common shocks or other reforms occuring at the same time. Thus, we combine the temporal threshold at each rollout date with a cross-group comparison in a \textit{Difference-in-Discontinuities} design around each cutoff, according to the timeline below. 
-
-\begin{figure}[ht!]
-    \centering
-    \resizebox{0.92\linewidth}{!}{%
-    \begin{tikzpicture}[x=1.55cm, y=0.9cm, font=\small, >=Stealth]
-        \def\cutA{2.33}
-        \def\cutB{4.00}
-        \def\asf{3.67}
-        \def\xend{6.00}
-
-        % Group labels
-        \node[anchor=east, align=right] at (-0.2, 2.05) {%
-            \textbf{Formerly married}\\[-2pt]
-            {\scriptsize\color{gray}(mostly judicial divorces)}%
-        };
-        \node[anchor=east, align=right] at (-0.2, 0.85) {%
-            \textbf{Formerly unmarried}\\[-2pt]
-            {\scriptsize\color{gray}(cohabiting, PACS)}%
-        };
-
-        % Regime bars
-        \fill[gray!22] (0, 1.80) rectangle (\cutA, 2.30);
-        \fill[teal!70!black] (\cutA, 1.80) rectangle (\xend, 2.30);
-
-        \fill[gray!22] (0, 0.60) rectangle (\cutB, 1.10);
-        \fill[teal!70!black] (\cutB, 0.60) rectangle (\xend, 1.10);
-
-        % Regime text
-        \node[black!80] at (\cutA/2, 2.05) {\scriptsize opt-in};
-        \node[white] at ({(\cutA+\xend)/2}, 2.05) {\scriptsize\bfseries default IFPA};
-
-        \node[black!80] at (\cutB/2, 0.85) {\scriptsize opt-in};
-        \node[white] at ({(\cutB+\xend)/2}, 0.85) {\scriptsize\bfseries default IFPA};
-
-        % Cohort axis
-        \draw[->, thick] (0, 0) -- (\xend+0.35, 0) node[right] {\scriptsize cohort $c$};
-        \foreach \x/\l in {0/2021, 2/2022, 4/2023, 6/2024}
-            \draw (\x, 0.08) -- (\x, -0.08) node[below] {\scriptsize \l};
-
-        % Cutoff lines
-        \draw[red!70!black, very thick, dashed] (\cutA, -0.12) -- (\cutA, 2.65)
-            node[above, align=center] {\scriptsize\bfseries Mar.\ 2022\\[-2pt]\tiny (Cutoff 1)};
-        \draw[red!70!black, very thick, dashed] (\cutB, -0.12) -- (\cutB, 2.65)
-            node[above, align=center] {\scriptsize\bfseries Jan.\ 2023\\[-2pt]\tiny (Cutoff 2)};
-
-        % ASF uprating marker
-        \draw[black!60, thin, dotted] (\asf, -0.12) -- (\asf, 1.45);
-        \node[black!70, anchor=north] at (\asf, -0.36) {\tiny ASF uprating};
-
-
-    \end{tikzpicture}%
-    }
-    \caption{Staggered Rollout of Default IFPA Across Cohorts and Cutoffs}
-    \label{fig:rollout_design}
-\end{figure}
-
-Thus, we estimate two models such that: 
-\begin{itemize}
-    \item \textbf{At cutoff 1}: \textit{formerly married} parents are assigned to the \textbf{treated group} while \textit{formerly unmarried} parents form the \textbf{control group}
-    \item \textbf{At cutoff 2}: \textit{formerly unmarried} parents become \textbf{treated} and \textit{formerly married} parents, already treated, switch to \textbf{control group}
-\end{itemize}
-
-
-\subsubsection{Econometric Specification}
-At each cutoff $c^* \in \{\text{March 2022}, \text{January 2023}\}$, we estimate for outcome $Y_{i,h}$ at post-separation horizon $h \in \{6, 12, 24\}$ months:
+In March 2022 (\textbf{Cutoff 1}), default IFPA became automatic for \textit{formerly married} parents (mostly judicial divorces), making them the \textbf{treated group} while \textit{formerly unmarried} parents (cohabiting couples and PACS) remained under opt-in as the \textbf{control group}. In January 2023 (\textbf{Cutoff 2}), default IFPA extended to \textit{formerly unmarried} parents as the \textbf{treated group}, while \textit{formerly married} parents—already under default since March 2022—became the \textbf{control group}.
+At each cutoff $c^*$, we estimate for outcome $Y_{i,h}$ at horizon $h$:
 \begin{equation}
     Y_{i,h} = \beta \, (\text{Post}_i \times \text{Treated}_i) + \delta \, \text{Post}_i + \alpha \, \text{Treated}_i + f_g(c_i - c^*) + X_i'\gamma + \epsilon_i,
     \label{eq:diff_in_disc}
 \end{equation}
-where $\text{Post}_i = \mathbf{1}\{c_i \geq c^*\}$, $\text{Treated}_i$ indicates the newly treated group at $c^*$, $f_g(c_i - c^*)$ captures group-specific flexible cohort trends around the centered cutoff, $X_i$ includes pre-separation controls, and $\epsilon_i$ is the error term. Here, $\beta$ identifies the causal ITT effect of exposure to default IFPA, net of the common jump $\delta$ and baseline group difference $\alpha$.
+where $\text{Post}_i = \mathbf{1}\{c_i \geq c^*\}$, $\text{Treated}_i$ marks the newly treated group at $c^*$, $f_g(c_i - c^*)$ models group-specific cohort trends around the centered cutoff, $X_i$ holds pre-separation controls, and $\epsilon_i$ is the error term. $\beta$ gives the causal ITT effect of default IFPA exposure after netting out the common jump $\delta$ and baseline group gap $\alpha$.
 
-\subsubsection{Identifying Assumptions and Robustness}
+Identification rests on three assumptions: (i) equal counterfactual jumps at $c^*$ without the reform; (ii) no strategic sorting in separation dates $c_i$ near the cutoffs; and (iii) no differential impact of concurrent shocks, especially the November 2022 ASF uprating (between the two cutoffs) that hits unmarried mothers more heavily. We check density and group-share continuity, covariate balance, and pre-reform placebo cutoffs. We also run a staggered Difference-in-Differences model to use both rollout dates together across all separation cohorts. Lastly, mutual-consent notarial divorces (treated at the second cutoff) sit inside the formerly married group, pulling $\hat{\beta}$ toward zero and keeping our estimates conservative.
 
-Identification relies on three main assumptions: (i) equal counterfactual jumps at $c^*$ in the absence of the reform; (ii) no strategic sorting in separation dates $c_i$ around the thresholds; and (iii) no differential impact of concurrent shocks, notably the November 2022 ASF uprating affecting unmarried mothers more strongly. 
-To verify those assumptions, we use some robustness check. In particular, we analyze the density/group-share continuity, the covariate balance and the existence of pre-reform placebo cutoffs. Moreover, we perform a staggered Difference-in-Differences specification to leverage both rollout dates jointly across all separation cohorts. 
-Finally, due to our data limitations, mutual-consent notarial divorces (treated at the second cutoff) sit inside the formerly married group, diluting $\hat{\beta}$ toward zero and making our estimates conservative.
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%% EXPECTED RESULTS %%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+%%%% EXPECTED RESULTS %%%%
 \section{Expected results}
 
 \subsection{Payments}
